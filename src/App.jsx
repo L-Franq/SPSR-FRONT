@@ -4,11 +4,12 @@ import Cadastro from "./Cadastro"
 import Login from "./Login"
 import DashboardUser from "./DashboardMain";
 import UserProfile from "./ProfileMain";
+import Home from "./Home"
 
 export default function App() {
   return(
     <Routes>
-      <Route path="/" element={<Cadastro />} />
+      <Route path="/" element={<Home />} />
       <Route path="/cadastro" element={<Cadastro />}/>
       <Route path="/login" element={<Login />}/>
       <Route path="/dashboard" element={<DashboardUser />}/>

@@ -2,10 +2,12 @@ import { FaUserPen } from "react-icons/fa6";
 import styles from "./userprofile.module.css";
 import ProfileMainAside from "./components/Dashboards/user_perfil/ProfileMainAside";
 import ProfileForm from "./components/Dashboards/user_perfil/ProfileForm";
+import ProfileHeader from "./components/Dashboards/user_perfil/ProfileHeader";
 
 export default function ProfileMain() {
   return (
     <main className={styles.conteudo_principal}>
+      <ProfileHeader />
       <div className={styles.perfil_container}>
         <ProfileMainAside />
 

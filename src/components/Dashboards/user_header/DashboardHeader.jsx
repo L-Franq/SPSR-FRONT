@@ -4,10 +4,16 @@ import styles from "../../../dashboard.module.css";
 import ActiveUserStatus from "./ActiveUSerStatus";
 import InactiveUserStatus from "./InactiveUserStatus";
 import Swal from "sweetalert2";
+import { Toaster, toast } from "sonner"
 
 export default function DashboardHeader() {
   const [userName, setUserName] = useState("carregando...");
   const [userStatus, setUSerStatus] = useState(false);
+
+  const notify = (message)=>{
+    <Toaster theme="dark" />
+    toast(message);
+  }
 
   useEffect(() => {
     document.title = "SAPAR - Dashboard do Utilizador";
@@ -34,6 +40,7 @@ export default function DashboardHeader() {
           setUSerStatus(false);
         }
       } catch (error) {
+        notify(error);
         console.error("Erro na conexao: ", error);
         setUSerStatus(false);
       }
