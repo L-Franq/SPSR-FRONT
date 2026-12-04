@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Resposta e Ocorrências - SPR</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="CSS/simulador.css">
+</head>
+<body class="pagina-simulador">
+
+    <header class="cabecalho-principal">
+        <div class="cabecalho-conteudo">
+            <div class="brand-area">
+                <div class="brand-icone">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="brand-texto">
+                    <h1 class="brand-titulo">SPR</h1>
+                    <p class="brand-subtitulo">Sistema de Prevenção Rodoviária</p>
+                </div>
+            </div>
+
+            <span class="indicador-modo">
+                <i class="fa-solid fa-eye"></i> Simulação de Resposta
+            </span>
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+
+        <section class="cartao-alerta-ativo" aria-label="Alerta ativo">
+            <div class="alerta-topo">
+                <span class="badge-origem" id="alerta-origem">
+                    <i class="fa-solid fa-tower-broadcast"></i> Origem do Alerta
+                </span>
+                <span class="badge-gravidade" id="alerta-gravidade">Nível de Gravidade</span>
+            </div>
+
+            <div class="alerta-corpo">
+                <div class="alerta-icone-box">
+                    <i class="fa-solid fa-car-burst"></i>
+                </div>
+                <div class="alerta-detalhes">
+                    <h2 id="alerta-titulo">Alerta Rodoviário em Observação</h2>
+                    <p id="alerta-local" class="alerta-local">
+                        <i class="fa-solid fa-location-dot"></i> Localização pendente de recepcção
+                    </p>
+                </div>
+            </div>
+
+            <div class="alerta-rodape-info">
+                <span id="alerta-criterio">Critério de encaminhamento conforme gravidade e ocorrência</span>
+                <span id="alerta-hora">--:--</span>
+            </div>
+        </section>
+
+        <section class="secao-orgaos" aria-label="Estado dos órgãos de resposta">
+            <div class="secao-cabecalho">
+                <h2>Órgãos Competentes</h2>
+                <p>Encaminhamento automático conforme o nível do alerta</p>
+            </div>
+
+            <div class="grade-orgaos">
+
+                <article class="cartao-orgao orgao-inativo" id="card-pna">
+                    <div class="orgao-cabecalho">
+                        <div class="orgao-identidade">
+                            <div class="emblema-orgao emblema-pna" aria-hidden="true">
+                                <span class="emblema-faixa"></span>
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span class="emblema-detalhe"><i class="fa-solid fa-star"></i></span>
+                            </div>
+                            <div>
+                                <h3>PNA</h3>
+                                <span>Polícia Nacional de Angola</span>
+                            </div>
+                        </div>
+                        <span class="selo-acionamento" id="acionamento-pna">Não acionado</span>
+                    </div>
+
+                    <p class="orgao-funcao">Ordenamento do trânsito, isolamento da via e registo da ocorrência.</p>
+
+                    <div class="estado-resposta-box">
+                        <span class="estado-rotulo">Estado da resposta</span>
+                        <strong class="estado-valor" id="estado-pna">Em espera</strong>
+                    </div>
+                </article>
+
+                <article class="cartao-orgao orgao-inativo" id="card-spcb">
+                    <div class="orgao-cabecalho">
+                        <div class="orgao-identidade">
+                            <div class="emblema-orgao emblema-spcb" aria-hidden="true">
+                                <span class="emblema-faixa"></span>
+                                <i class="fa-solid fa-fire-extinguisher"></i>
+                                <span class="emblema-detalhe"><i class="fa-solid fa-flame"></i></span>
+                            </div>
+                            <div>
+                                <h3>SPCB</h3>
+                                <span>Proteção Civil e Bombeiros</span>
+                            </div>
+                        </div>
+                        <span class="selo-acionamento" id="acionamento-spcb">Não acionado</span>
+                    </div>
+
+                    <p class="orgao-funcao">Desencarceramento, controlo de incêndios e contenção de riscos.</p>
+
+                    <div class="estado-resposta-box">
+                        <span class="estado-rotulo">Estado da resposta</span>
+                        <strong class="estado-valor" id="estado-spcb">Em espera</strong>
+                    </div>
+                </article>
+
+                <article class="cartao-orgao orgao-inativo" id="card-inema">
+                    <div class="orgao-cabecalho">
+                        <div class="orgao-identidade">
+                            <div class="emblema-orgao emblema-inema" aria-hidden="true">
+                                <span class="emblema-faixa"></span>
+                                <i class="fa-solid fa-truck-medical"></i>
+                                <span class="emblema-detalhe"><i class="fa-solid fa-heart-pulse"></i></span>
+                            </div>
+                            <div>
+                                <h3>INEMA</h3>
+                                <span>Emergências Médicas</span>
+                            </div>
+                        </div>
+                        <span class="selo-acionamento" id="acionamento-inema">Não acionado</span>
+                    </div>
+
+                    <p class="orgao-funcao">Triagem pré-hospitalar, estabilização de vítimas e evacuação médica.</p>
+
+                    <div class="estado-resposta-box">
+                        <span class="estado-rotulo">Estado da resposta</span>
+                        <strong class="estado-valor" id="estado-inema">Em espera</strong>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="secao-ocorrencias-zona" aria-label="Ocorrências na zona">
+            <div class="cartao-zona">
+                <div class="zona-cabecalho">
+                    <div class="zona-titulo">
+                        <i class="fa-solid fa-list-ul icone-sky"></i>
+                        <h2>Ocorrências na Zona</h2>
+                    </div>
+                    <span id="contador-ocorrencias-zona" class="badge-contador">0</span>
+                </div>
+
+                <div id="lista-ocorrencias-zona" class="lista-ocorrencias">
+                    <p class="mensagem-vazia">Aguardando ocorrências registadas na zona.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape-principal">
+        <p>&copy; 2026 SPR - Sistema de Prevenção Rodoviária</p>
+    </footer>
+
+    <!-- Script JS -->
+    <script src="JS/simulador-script.js"></script>
+</body>
+</html>

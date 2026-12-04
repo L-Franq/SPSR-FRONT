@@ -177,15 +177,24 @@ function dispararAlertaEmergencia() {
         cancelButtonText: 'Cancelar'
     }).then((resultado) => {
         if (resultado.isConfirmed) {
+            // Mostra a mensagem de sucesso com uma barra de progresso de 6 segundos 
             Swal.fire({
                 title: 'Alerta Enviado!',
-                text: 'Sua localização foi transmitida para a central.',
+                text: 'Alerta enviado para a central. A abrir o acompanhamento de resposta...',
                 icon: 'success',
-                confirmButtonColor: '#0284C7'
+                confirmButtonColor: '#0284C7',
+                timer: 6000,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                allowOutsideClick: false
+            }).then(() => {
+                // Redireciona para a página do simulador logo após os 6 segundos
+                window.location.href = 'simulador.html';
             });
         }
     });
 }
+
 
 function atualizarDadosPainel() {
     const icone = document.getElementById('icone-atualizar');
