@@ -1,6 +1,9 @@
 
+let eventosCronologicos = [];
+
 document.addEventListener('DOMContentLoaded', function () {
     definirEncaminhamentoPorGravidade('pendente');
+    renderizarEventosCronologicos();
 });
 
 /* ==========================================================================
@@ -49,6 +52,8 @@ function atualizarCartaoAlerta(alerta) {
             gravidadeEl.classList.add('gravidade-baixa');
         }
     }
+
+    registarEventoCronologico(`Alerta recebido: ${alerta.titulo || 'Ocorrência'}`, alerta.hora);
 }
 
 /* ==========================================================================
@@ -86,16 +91,27 @@ function atualizarEstadoOrgao(orgaoId, foiAcionado, estadoTexto) {
     const card = document.getElementById(`card-${orgaoId}`);
     const selo = document.getElementById(`acionamento-${orgaoId}`);
     const estadoEl = document.getElementById(`estado-${orgaoId}`);
+    const etapasContainer = document.getElementById(`etapas-${orgaoId}`);
 
     if (!card || !selo || !estadoEl) return;
+
+    const jaEstavaAtivo = card.classList.contains('orgao-ativo');
 
     if (foiAcionado) {
         card.classList.remove('orgao-inativo');
         card.classList.add('orgao-ativo');
         selo.textContent = 'Acionado';
         selo.classList.add('acionado');
+
+        // Aplica o pulso visual quando o órgão passa a ativo
+        if (!jaEstavaAtivo) {
+            card.classList.remove('pulso-acionamento');
+            void card.offsetWidth; // Reinicia a animação no navegador
+            card.classList.add('pulso-acionamento');
+            registarEventoCronologico(`${orgaoId.toUpperCase()} acionado para o alerta`);
+        }
     } else {
-        card.classList.remove('orgao-ativo');
+        card.classList.remove('orgao-ativo', 'pulso-acionamento');
         card.classList.add('orgao-inativo');
         selo.textContent = 'Não acionado';
         selo.classList.remove('acionado');
@@ -103,11 +119,81 @@ function atualizarEstadoOrgao(orgaoId, foiAcionado, estadoTexto) {
 
     if (estadoTexto) {
         estadoEl.textContent = estadoTexto;
+        atualizarEtapasVisuais(etapasContainer, foiAcionado, estadoTexto);
     }
 }
 
+function atualizarEtapasVisuais(container, foiAcionado, estadoTexto) {
+    if (!container) return;
+
+    const itens = container.querySelectorAll('.etapa-item');
+    const estadoNormalizado = String(estadoTexto).toLowerCase();
+
+    let indiceAtual = 1; // 1 = Em espera
+    if (foiAcionado) {
+        indiceAtual = 2; // 2 = Aguardando confirmação
+        if (estadoNormalizado.includes('desloca')) {
+            indiceAtual = 3; // 3 = Em deslocação
+        } else if (estadoNormalizado.includes('atendid')) {
+            indiceAtual = 4; // 4 = Atendido
+        }
+    }
+
+    itens.forEach((item, index) => {
+        const passo = index + 1;
+        item.classList.remove('etapa-concluida', 'etapa-atual');
+
+        if (passo < indiceAtual) {
+            item.classList.add('etapa-concluida');
+        } else if (passo === indiceAtual) {
+            item.classList.add('etapa-atual');
+        }
+    });
+}
+
 /* ==========================================================================
-   4. RENDERIZAÇÃO DE OCORRÊNCIAS NA ZONA (MOVIDO DA DASHBOARD)
+   4. REGISTO CRONOLÓGICO DE EVENTOS
+   ========================================================================== */
+function registarEventoCronologico(descricao, horaCustomizada) {
+    if (!descricao) return;
+
+    const agora = new Date();
+    const horaFormatada = horaCustomizada || agora.toLocaleTimeString('pt-PT', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    eventosCronologicos.unshift({
+        descricao: descricao,
+        hora: horaFormatada
+    });
+
+    renderizarEventosCronologicos();
+}
+
+function renderizarEventosCronologicos() {
+    const listaEl = document.getElementById('linha-tempo-eventos');
+    const contadorEl = document.getElementById('contador-eventos');
+
+    if (!listaEl || !contadorEl) return;
+
+    contadorEl.textContent = String(eventosCronologicos.length);
+
+    if (eventosCronologicos.length === 0) {
+        listaEl.innerHTML = `<li class="mensagem-vazia">Nenhum evento registado na simulação ainda.</li>`;
+        return;
+    }
+
+    listaEl.innerHTML = eventosCronologicos.map(evento => `
+        <li class="evento-item">
+            <span class="evento-descricao">${evento.descricao}</span>
+            <span class="evento-hora">${evento.hora}</span>
+        </li>
+    `).join('');
+}
+
+/* ==========================================================================
+   4. RENDERIZAÇÃO DE OCORRÊNCIAS NA ZONA 
    ========================================================================== */
 function renderizarOcorrenciasZona(listaDeOcorrencias) {
     const container = document.getElementById('lista-ocorrencias-zona');
@@ -135,3 +221,4 @@ function renderizarOcorrenciasZona(listaDeOcorrencias) {
             <span class="badge-ocorrencia">${item.status || 'Ativo'}</span>
         </div>
     `).join('');
+}

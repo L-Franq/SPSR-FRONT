@@ -24,6 +24,7 @@
             </div>
 
             <span class="indicador-modo">
+                <span class="ponto-pulso" aria-hidden="true"></span>
                 <i class="fa-solid fa-eye"></i> Simulação de Resposta
             </span>
         </div>
@@ -83,8 +84,27 @@
 
                     <p class="orgao-funcao">Ordenamento do trânsito, isolamento da via e registo da ocorrência.</p>
 
+                    <div class="etapas-resposta" id="etapas-pna" aria-label="Etapas de resposta da PNA">
+                        <div class="etapa-item" data-etapa="1">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em espera</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="2">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Aguardando confirmação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="3">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em deslocação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="4">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Atendido</span>
+                        </div>
+                    </div>
+
                     <div class="estado-resposta-box">
-                        <span class="estado-rotulo">Estado da resposta</span>
+                        <span class="estado-rotulo">Estado atual</span>
                         <strong class="estado-valor" id="estado-pna">Em espera</strong>
                     </div>
                 </article>
@@ -107,8 +127,27 @@
 
                     <p class="orgao-funcao">Desencarceramento, controlo de incêndios e contenção de riscos.</p>
 
+                    <div class="etapas-resposta" id="etapas-spcb" aria-label="Etapas de resposta do SPCB">
+                        <div class="etapa-item" data-etapa="1">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em espera</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="2">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Aguardando confirmação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="3">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em deslocação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="4">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Atendido</span>
+                        </div>
+                    </div>
+
                     <div class="estado-resposta-box">
-                        <span class="estado-rotulo">Estado da resposta</span>
+                        <span class="estado-rotulo">Estado atual</span>
                         <strong class="estado-valor" id="estado-spcb">Em espera</strong>
                     </div>
                 </article>
@@ -131,8 +170,27 @@
 
                     <p class="orgao-funcao">Triagem pré-hospitalar, estabilização de vítimas e evacuação médica.</p>
 
+                    <div class="etapas-resposta" id="etapas-inema" aria-label="Etapas de resposta do INEMA">
+                        <div class="etapa-item" data-etapa="1">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em espera</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="2">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Aguardando confirmação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="3">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Em deslocação</span>
+                        </div>
+                        <div class="etapa-item" data-etapa="4">
+                            <span class="etapa-marcador"></span>
+                            <span class="etapa-texto">Atendido</span>
+                        </div>
+                    </div>
+
                     <div class="estado-resposta-box">
-                        <span class="estado-rotulo">Estado da resposta</span>
+                        <span class="estado-rotulo">Estado atual</span>
                         <strong class="estado-valor" id="estado-inema">Em espera</strong>
                     </div>
                 </article>
@@ -140,10 +198,26 @@
             </div>
         </section>
 
-        <section class="secao-ocorrencias-zona" aria-label="Ocorrências na zona">
-            <div class="cartao-zona">
-                <div class="zona-cabecalho">
-                    <div class="zona-titulo">
+        <section class="grade-inferior" aria-label="Registo cronológico e ocorrências na zona">
+
+            <div class="cartao-painel">
+                <div class="painel-cabecalho">
+                    <div class="painel-titulo">
+                        <i class="fa-solid fa-clock-rotate-left icone-sky"></i>
+                        <h2>Registo Cronológico</h2>
+                    </div>
+                    <span id="contador-eventos" class="badge-contador">0</span>
+                </div>
+
+                <ol id="linha-tempo-eventos" class="linha-tempo">
+                    <li class="mensagem-vazia">Nenhum evento registado na simulação ainda.</li>
+                </ol>
+            </div>
+
+            <!-- Ocorrências na Zona (Movido temporariamente) -->
+            <div class="cartao-painel">
+                <div class="painel-cabecalho">
+                    <div class="painel-titulo">
                         <i class="fa-solid fa-list-ul icone-sky"></i>
                         <h2>Ocorrências na Zona</h2>
                     </div>
@@ -154,6 +228,7 @@
                     <p class="mensagem-vazia">Aguardando ocorrências registadas na zona.</p>
                 </div>
             </div>
+
         </section>
 
     </main>
